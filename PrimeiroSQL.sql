@@ -21,20 +21,16 @@ VALUES (3, 'Coca Cola 3L');
 
 UPDATE itens SET preco = 9.59 WHERE (id = 3);
 
-UPDATE itens SET nome = 'Coca Cola 3,5L' WHERE (id = 3);
-
-SELECT *
-FROM itens
-WHERE (preco = 5.59);
-
-DELETE FROM itens
-WHERE (id = 2);
+UPDATE itens SET nome = 'Coca Cola 2,25L' WHERE (id = 3);
 
 ALTER TABLE itens 
 MODIFY COLUMN id INT AUTO_INCREMENT;
 
 INSERT INTO itens(nome, preco)
 VALUES ('Enroladinho', 5.00);
+
+DELETE FROM itens
+WHERE (id = 4);
 
 ALTER TABLE itens
 ADD COLUMN quantidade INT NOT NULL DEFAULT 0;
