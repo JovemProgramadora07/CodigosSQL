@@ -1,6 +1,15 @@
 CREATE DATABASE estoque;
-
 USE estoque;
+
+CREATE TABLE categorias(
+ id INT PRIMARY KEY AUTO_INCREMENT,
+ nome VARCHAR(100) NOT NULL UNIQUE
+);
+
+INSERT INTO categorias(id, nome) VALUES
+(1, 'Liquido'),
+(2, 'Salgado'),
+(3, 'Doce');
 
 CREATE TABLE itens(
 	id INT PRIMARY KEY,
@@ -10,14 +19,10 @@ CREATE TABLE itens(
 
 SELECT * FROM itens;
 
-INSERT INTO itens
-VALUES (1, 'Coca Cola 2L', 7.59);
-
-INSERT INTO itens
-VALUES (2, 'Coca Cola 1,5L', 5.59);
-
-INSERT INTO itens(id, nome)
-VALUES (3, 'Coca Cola 3L');
+INSERT INTO itens(nome, preco) VALUES
+('Coca Cola 2L', 7.59),
+('Coca Cola 1,5L', 5.59),
+('Coca Cola 3L', 9.59);
 
 UPDATE itens SET preco = 9.59 WHERE (id = 3);
 
@@ -39,4 +44,31 @@ ALTER TABLE itens
 ADD COLUMN descricao TEXT NOT NULL;
 
 ALTER TABLE itens
-DROP COLUMN descricao; 
+DROP COLUMN descricao;
+
+INSERT INTO categorias(nome)
+VALUES ('Liquido'), ('Salgado'), ('Doce'); 
+
+SELECT * FROM categorias ORDER BY id ASC;
+
+ALTER TABLE itens
+ADD COLUMN categoriaId INT NOT NULL;
+
+UPDATE itens SET categoriaId = 1;
+
+ALTER TABLE itens
+ADD CONSTRAINT fk_categoriaId
+FOREIGN KEY (categoriaId)
+REFERENCES categorias(id);
+
+INSERT INTO itens(nome, preco, categoriaId)
+VALUES ('Coxinha', 5.70, 2), ('Brownie', 10, 3);
+
+SELECT * FROM categorias;
+
+CREATE VIEW VerTodosOsItens AS
+SELECT itens.id, itens.nome, preco, categorias.nome AS 'categoria'
+FROM itens
+JOIN categorias ON categoriaId = categorias.id;
+
+SELECT * FROM VerTodosOsItens;
